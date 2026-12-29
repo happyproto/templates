@@ -1,0 +1,39 @@
+{
+  "lexicon": 1,
+  "id": "dev.happyview.standardsite.unrecommend",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "description": "Remove the caller's recommendations of a document.",
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": [
+            "document"
+          ],
+          "properties": {
+            "document": {
+              "type": "string",
+              "format": "at-uri"
+            }
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": [
+            "removed"
+          ],
+          "properties": {
+            "removed": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  }
+}

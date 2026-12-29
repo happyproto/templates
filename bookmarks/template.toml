@@ -1,0 +1,19 @@
+[template]
+id = "bookmarks"
+name = "Bookmarks"
+version = "0.1.0"
+license = "MIT"
+happyview = ">=3.0.0-beta.56"
+
+[requires.interpreters]
+happyview-lua = { did = "did:plc:mo7vq4jbioxwafy5zkcc3eux", version = ">=1.0.0-beta.5" }
+
+[requires.libraries]
+happyview-db = { did = "did:plc:mo7vq4jbioxwafy5zkcc3eux", version = ">=1.0.0-beta.3" }
+happyview-record = { did = "did:plc:mo7vq4jbioxwafy5zkcc3eux", version = ">=1.0.0-beta.5" }
+
+[clients]
+scopes = ["include:community.lexicon.bookmarks.authManageBookmarks"]
+
+[backfill."community.lexicon.bookmarks.bookmark"]
+note = "Indexes every community.lexicon bookmark already on the network, not only new ones."

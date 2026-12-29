@@ -1,0 +1,45 @@
+{
+  "lexicon": 1,
+  "id": "dev.happyview.standardsite.getDocumentStats",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "How many accounts recommend a document, and how many subscribe to its publication.",
+      "parameters": {
+        "type": "params",
+        "required": [
+          "uri"
+        ],
+        "properties": {
+          "uri": {
+            "type": "string",
+            "format": "at-uri"
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": [
+            "recommends",
+            "subscribers"
+          ],
+          "properties": {
+            "recommends": {
+              "type": "integer"
+            },
+            "subscribers": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "NotFound"
+        }
+      ]
+    }
+  }
+}
