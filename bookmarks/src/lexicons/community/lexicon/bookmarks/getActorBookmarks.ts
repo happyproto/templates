@@ -1,21 +1,20 @@
 import db from "happyview.db";
 import type { QueryCtx } from "happyview:ctx";
-import type { Params } from "happyview:lexicons/at.happyproto.bookmarks.listBookmarks";
+import type { Params, Output } from "happyview:lexicons/community.lexicon.bookmarks.getActorBookmarks";
 import { COLLECTION } from "../../../../lib/templates/bookmarks/collection";
 import { view } from "../../../../lib/templates/bookmarks/view";
 
-export default async function handle(input: Params, ctx: QueryCtx) {
-  const actor = input.actor ?? ctx.caller_did;
-  if (!actor) {
-    return { error: "ActorRequired", message: "name an actor, or sign in to list your own" };
+export default async function handle(input: Params, ctx: QueryCtx): Promise<Output> {
+  if (!ctx.caller_did) {
+    throw new Error("AUTH_ERROR: sign in to list your bookmarks");
   }
   let query = db.records(COLLECTION)
-    .did(actor)
+    .did(ctx.caller_did)
     .sort("createdAt", "desc")
     .limit(input.limit)
     .cursor(input.cursor);
-  if (input.tag) {
-    query = query.where("tags", "like", `%"${input.tag}"%`);
+  for (const tag of input.tags ?? []) {
+    query = query.where("tags", "like", `%${JSON.stringify(tag)}%`);
   }
   const page = await query.run();
   return { bookmarks: page.records.map(view), cursor: page.cursor };

@@ -28,7 +28,7 @@ src/              the files it installs
 README.md
 ```
 
-Scripts are TypeScript, run by the `happyview-typescript` interpreter. A template's own queries and procedures are under `at.happyproto.<template>.*`, named verb then noun (`createSubscription`, not `subscribe`). Shared code lives in `src/lib/templates/<id>/`, one function to a file, imported where it's used.
+Scripts are TypeScript, run by the `happyview-typescript` interpreter. Where a lexicon family publishes its own queries and procedures, a template implements those. Its other queries and procedures are under `at.happyproto.<template>.*`, named verb then noun (`createSubscription`, not `subscribe`). Shared code lives in `src/lib/templates/<id>/`, one function to a file, imported where it's used.
 
 ## Checking your changes
 
