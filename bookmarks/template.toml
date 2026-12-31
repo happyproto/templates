@@ -3,7 +3,7 @@ id = "bookmarks"
 name = "Bookmarks"
 version = "0.1.0"
 license = "MIT"
-happyview = ">=3.0.0-beta.56"
+happyview = ">=3.0.0-beta.57"
 
 [requires.interpreters]
 happyview-typescript = { did = "did:plc:mo7vq4jbioxwafy5zkcc3eux", version = ">=1.0.0" }

@@ -1,7 +1,10 @@
 [network_lexicons]
 include = [
   "community.lexicon.calendar.event",
+  "community.lexicon.calendar.getEvent",
+  "community.lexicon.calendar.getRSVP",
   "community.lexicon.calendar.rsvp",
+  "community.lexicon.calendar.searchEvents",
 ]
 
 [lexicons."community.lexicon.calendar.event"]
