@@ -6,6 +6,7 @@ Installable AppView templates for [HappyView](https://github.com/gamesgamesgames
 | --- | --- |
 | [`bookmarks`](bookmarks) | lexicon.community bookmarks: list, create, update, and delete |
 | [`standard-site`](standard-site) | standard.site publications, documents, subscriptions, and recommendations |
+| [`events`](events) | lexicon.community calendar events and RSVPs: the family's queries, with RSVP counts, and writes |
 
 ## Installing one
 
@@ -38,3 +39,9 @@ scripts/check.sh         # check every template, then add and remove each in a s
 ```
 
 CI runs the same two scripts.
+
+## Releasing
+
+A merge to `main`, `beta`, or `alpha` publishes each template whose `template.toml` version isn't in the [registry](https://registry.happyproto.at) yet, to the `latest`, `beta`, or `alpha` track, with `hpy registry template publish`. A version the registry already has is skipped, so to release a template, bump its version. Pull requests and other branches never publish.
+
+Each template's `hpy.toml` holds what the registry shows beside it: description, kind, keywords, authors, and a security contact. HappyView leaves the file out of the package.

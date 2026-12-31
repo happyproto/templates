@@ -1,0 +1,66 @@
+{
+  "lexicon": 1,
+  "id": "at.happyproto.events.updateRSVP",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "description": "Change the status of one of the caller's RSVPs. With swapCid, refused if the RSVP changed since.",
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": [
+            "uri",
+            "status"
+          ],
+          "properties": {
+            "uri": {
+              "type": "string",
+              "format": "at-uri"
+            },
+            "status": {
+              "type": "string",
+              "knownValues": [
+                "community.lexicon.calendar.rsvp#interested",
+                "community.lexicon.calendar.rsvp#going",
+                "community.lexicon.calendar.rsvp#notgoing"
+              ]
+            },
+            "swapCid": {
+              "type": "string",
+              "format": "cid"
+            }
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": [
+            "uri",
+            "cid"
+          ],
+          "properties": {
+            "uri": {
+              "type": "string",
+              "format": "at-uri"
+            },
+            "cid": {
+              "type": "string",
+              "format": "cid"
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "NotFound"
+        },
+        {
+          "name": "NotYours"
+        }
+      ]
+    }
+  }
+}

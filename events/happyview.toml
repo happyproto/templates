@@ -1,0 +1,11 @@
+[network_lexicons]
+include = [
+  "community.lexicon.calendar.event",
+  "community.lexicon.calendar.rsvp",
+]
+
+[lexicons."community.lexicon.calendar.event"]
+backfill = false
+
+[lexicons."community.lexicon.calendar.rsvp"]
+backfill = false

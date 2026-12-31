@@ -1,0 +1,62 @@
+{
+  "lexicon": 1,
+  "id": "at.happyproto.events.createRSVP",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "description": "Answer an indexed event from the caller's repo. Refused if the caller has already answered it; change that answer with updateRSVP.",
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": [
+            "event",
+            "status"
+          ],
+          "properties": {
+            "event": {
+              "type": "string",
+              "format": "at-uri"
+            },
+            "status": {
+              "type": "string",
+              "knownValues": [
+                "community.lexicon.calendar.rsvp#interested",
+                "community.lexicon.calendar.rsvp#going",
+                "community.lexicon.calendar.rsvp#notgoing"
+              ]
+            }
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": [
+            "uri",
+            "cid"
+          ],
+          "properties": {
+            "uri": {
+              "type": "string",
+              "format": "at-uri"
+            },
+            "cid": {
+              "type": "string",
+              "format": "cid"
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "NotFound"
+        },
+        {
+          "name": "AlreadyAnswered"
+        }
+      ]
+    }
+  }
+}
