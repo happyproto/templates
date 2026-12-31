@@ -37,4 +37,5 @@ for entry in "${plugins[@]}"; do
   gh release download "$tag" -R happyproto/plugins -D "$dir" --clobber
 done
 
+echo "$happyview" > "$dest/happyview-version"
 echo "happyview $happyview in $dest/bin, plugins in $dest/plugins"
