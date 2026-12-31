@@ -6,7 +6,7 @@ set -euo pipefail
 dest="${1:-.tools}"
 happyview="${HAPPYVIEW_VERSION:-}"
 plugins=(
-  "happyview-lua-v1.0.0:lua"
+  "happyview-typescript-v1.0.0:typescript"
   "happyview-db-v1.0.0:db"
   "happyview-record-v1.0.0:record"
 )

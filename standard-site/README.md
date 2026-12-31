@@ -5,9 +5,9 @@ Index [standard.site](https://standard.site) publications and documents, the lon
 ## What it installs
 
 - **Network lexicons:** `site.standard.publication`, `.document`, `.graph.subscription`, `.graph.recommend`, `.theme.basic`, and `.theme.color`, tracked from their authority. Backfill is off by default for each; turning it on for documents indexes every standard.site document on the network.
-- **Queries** (`dev.happyview.standardsite.*`): `listPublications`, `listDocuments` (by publication, account, or tag, newest published first), `searchDocuments` (title, description, and text), `listSubscriptions`, `listSubscribers` (with a count), and `getDocumentStats` (recommendations and subscribers). A single record is read with the built-in `?uri=` read.
-- **Procedures:** `createPublication`, `updatePublication`, `deletePublication`, `createDocument`, `updateDocument`, `deleteDocument`, `subscribe`, `unsubscribe`, `recommend`, and `unrecommend`, which write to the caller's own repo. Each create checks the record against the network lexicon. Updates take `swapCid` and are refused if the record changed since. A document's `site` must be a publication in the caller's repo or an https URL.
-- **Plugins:** `happyview-lua`, `happyview-db`, and `happyview-record`.
+- **Queries** (`at.happyproto.standardsite.*`): `listPublications`, `listDocuments` (by publication, account, or tag, newest published first), `searchDocuments` (title, description, and text), `listSubscriptions`, `listSubscribers` (with a count), and `getDocumentStats` (recommendations and subscribers). A single record is read with the built-in `?uri=` read.
+- **Procedures** (`at.happyproto.standardsite.*`): `createPublication`, `updatePublication`, `deletePublication`, `createDocument`, `updateDocument`, `deleteDocument`, `createSubscription`, `deleteSubscription`, `createRecommendation`, and `deleteRecommendation`, which write to the caller's own repo. Each create checks the record against the network lexicon. Updates take `swapCid` and are refused if the record changed since. A document's `site` must be a publication in the caller's repo or an https URL.
+- **Plugins:** `happyview-typescript`, `happyview-db`, and `happyview-record`, each 1.0.0 or later.
 
 ## Variables
 

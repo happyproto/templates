@@ -1,0 +1,22 @@
+{
+  "lexicon": 1,
+  "id": "at.happyproto.bookmarks.deleteBookmark",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "description": "Delete one of the caller's bookmarks.",
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["uri"],
+          "properties": {
+            "uri": { "type": "string", "format": "at-uri" }
+          }
+        }
+      },
+      "output": { "encoding": "application/json", "schema": { "type": "object", "properties": {} } },
+      "errors": [{ "name": "NotFound" }, { "name": "NotYours" }]
+    }
+  }
+}

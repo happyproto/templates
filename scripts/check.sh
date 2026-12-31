@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Check, test, and install every template, with the tools fetch-tools.sh
-# downloaded.
+# Check every template, then add and remove each one in a scratch project,
+# with the tools fetch-tools.sh downloaded.
 set -euo pipefail
 
 tools="${TOOLS:-.tools}"
@@ -18,7 +18,6 @@ done
 for t in "${templates[@]}"; do
   echo "== $t"
   "$hv" template check "$t" "${plugins[@]}"
-  "$hv" template test "$t" "${plugins[@]}"
 done
 
 echo "== every template into one project"

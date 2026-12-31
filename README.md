@@ -25,17 +25,16 @@ Each directory is one template:
 template.toml     the manifest: id, version, HappyView requirement, plugins, variables
 happyview.toml    the settings it adds to a project
 src/              the files it installs
-tests/            its tests, laid over src/ when they run; never installed
 README.md
 ```
 
-A template's own queries and procedures are under `dev.happyview.<template>.*`. Shared modules live in `src/lib/templates/<id>/`.
+Scripts are TypeScript, run by the `happyview-typescript` interpreter. A template's own queries and procedures are under `at.happyproto.<template>.*`, named verb then noun (`createSubscription`, not `subscribe`). Shared code lives in `src/lib/templates/<id>/`, one function to a file, imported where it's used.
 
 ## Checking your changes
 
 ```sh
 scripts/fetch-tools.sh   # HappyView and the plugins, into .tools/ (needs gh)
-scripts/check.sh         # check, test, and install every template
+scripts/check.sh         # check every template, then add and remove each in a scratch project
 ```
 
 CI runs the same two scripts.

@@ -5,9 +5,9 @@ Index the [lexicon.community](https://lexicon.community) bookmark records your u
 ## What it installs
 
 - **Network lexicon:** `community.lexicon.bookmarks.bookmark`, tracked from its authority. Backfill is off by default; turn it on to index the bookmarks already on the network.
-- **Queries:** `dev.happyview.bookmarks.listBookmarks`: an account's bookmarks, newest first, with an optional `tag`. Without `actor`, the caller's.
-- **Procedures:** `dev.happyview.bookmarks.createBookmark`, `updateBookmark`, and `deleteBookmark`, which write to the caller's own repo. `updateBookmark` takes `swapCid` and is refused if the bookmark changed since.
-- **Plugins:** `happyview-lua`, `happyview-db`, and `happyview-record`.
+- **Queries:** `at.happyproto.bookmarks.listBookmarks`: an account's bookmarks, newest first, with an optional `tag`. Without `actor`, the caller's.
+- **Procedures:** `at.happyproto.bookmarks.createBookmark`, `updateBookmark`, and `deleteBookmark`, which write to the caller's own repo. `updateBookmark` takes `swapCid` and is refused if the bookmark changed since.
+- **Plugins:** `happyview-typescript`, `happyview-db`, and `happyview-record`, each 1.0.0 or later.
 
 ## Client scopes
 

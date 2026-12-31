@@ -6,11 +6,11 @@ license = "MIT"
 happyview = ">=3.0.0-beta.56"
 
 [requires.interpreters]
-happyview-lua = { did = "did:plc:mo7vq4jbioxwafy5zkcc3eux", version = ">=1.0.0-beta.5" }
+happyview-typescript = { did = "did:plc:mo7vq4jbioxwafy5zkcc3eux", version = ">=1.0.0" }
 
 [requires.libraries]
-happyview-db = { did = "did:plc:mo7vq4jbioxwafy5zkcc3eux", version = ">=1.0.0-beta.3" }
-happyview-record = { did = "did:plc:mo7vq4jbioxwafy5zkcc3eux", version = ">=1.0.0-beta.5" }
+happyview-db = { did = "did:plc:mo7vq4jbioxwafy5zkcc3eux", version = ">=1.0.0" }
+happyview-record = { did = "did:plc:mo7vq4jbioxwafy5zkcc3eux", version = ">=1.0.0" }
 
 [variables.STANDARD_SITE_SCOPE]
 description = "Which accounts the queries answer for: 'all', or a comma-separated list of DIDs."
