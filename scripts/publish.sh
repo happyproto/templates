@@ -26,7 +26,9 @@ case "${BRANCH:-}" in
   *) echo "no registry track for branch '${BRANCH:-}' (expected main, beta, or alpha)" >&2; exit 2 ;;
 esac
 
+# A release tag, such as v3.0.0-beta.57; hpy takes the version.
 happyview="$(cat "$tools/happyview-version")"
+happyview="${happyview#v}"
 plugins=()
 for dir in "$tools"/plugins/*/; do
   plugins+=(--plugin "${dir%/}")
