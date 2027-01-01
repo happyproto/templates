@@ -1,0 +1,6 @@
+[project]
+description = "Index standard.site publications and documents, the format Leaflet, pckt.blog, and Offprint share, and give your app XRPCs to read and write them."
+kind = "publishing"
+keywords = ["standard-site", "publishing", "blogging", "atproto"]
+authors = [{ name = "Trezy", email = "tre@trezy.com" }]
+security = [{ url = "https://github.com/happyproto/templates/security/advisories/new" }]

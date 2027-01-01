@@ -1,0 +1,8 @@
+[network_lexicons]
+include = [
+  "community.lexicon.bookmarks.bookmark",
+  "community.lexicon.bookmarks.getActorBookmarks",
+]
+
+[lexicons."community.lexicon.bookmarks.bookmark"]
+backfill = false

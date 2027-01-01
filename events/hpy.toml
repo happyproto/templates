@@ -1,0 +1,6 @@
+[project]
+description = "Index lexicon.community calendar events and RSVPs, serve the family's getEvent, getRSVP, and searchEvents, and give your app XRPCs to write them."
+kind = "events"
+keywords = ["events", "rsvp", "calendar", "lexicon-community", "atproto"]
+authors = [{ name = "Trezy", email = "tre@trezy.com" }]
+security = [{ url = "https://github.com/happyproto/templates/security/advisories/new" }]

@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, beta, alpha]
+
+permissions:
+  contents: read
+
+jobs:
+  templates:
+    runs-on: ubuntu-latest
+    outputs:
+      happyview: ${{ steps.tools.outputs.happyview }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the publish script
+        run: scripts/publish.test.sh
+      - name: Fetch HappyView and the plugins
+        id: tools
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          scripts/fetch-tools.sh
+          echo "happyview=$(cat .tools/happyview-version)" >> "$GITHUB_OUTPUT"
+      - name: Check, test, and install every template
+        run: scripts/check.sh
+
+  # A merge to main, beta, or alpha publishes every template whose version
+  # the registry doesn't have yet, to the latest, beta, or alpha track. Never
+  # from a pull request or another branch.
+  release:
+    if: github.event_name == 'push' && contains(fromJSON('["refs/heads/main", "refs/heads/beta", "refs/heads/alpha"]'), github.ref)
+    needs: [templates]
+    runs-on: ubuntu-latest
+    concurrency:
+      group: release-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      # The HappyView the templates were just checked with packs them.
+      - name: Fetch HappyView and the plugins
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HAPPYVIEW_VERSION: ${{ needs.templates.outputs.happyview }}
+        run: scripts/fetch-tools.sh
+      - name: Set up hpy
+        id: hpy
+        uses: happyproto/actions/setup-hpy@v1
+        with:
+          channel: alpha
+          credential: ${{ secrets.HPY_CREDENTIAL }}
+      - name: Publish new template versions
+        env:
+          BRANCH: ${{ github.ref_name }}
+          PUBLISHER_DID: ${{ steps.hpy.outputs.did }}
+          HPY_CREDENTIAL: ${{ secrets.HPY_CREDENTIAL }}
+        run: scripts/publish.sh

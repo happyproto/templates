@@ -1,0 +1,37 @@
+[template]
+id = "standard-site"
+name = "Standard.site publishing"
+version = "0.1.0"
+license = "MIT"
+happyview = ">=3.0.0-beta.57"
+
+[requires.interpreters]
+happyview-typescript = { did = "did:plc:mo7vq4jbioxwafy5zkcc3eux", version = ">=1.0.0" }
+
+[requires.libraries]
+happyview-db = { did = "did:plc:mo7vq4jbioxwafy5zkcc3eux", version = ">=1.0.0" }
+happyview-record = { did = "did:plc:mo7vq4jbioxwafy5zkcc3eux", version = ">=1.0.0" }
+
+[variables.STANDARD_SITE_SCOPE]
+description = "Which accounts the queries answer for: 'all', or a comma-separated list of DIDs."
+default = "all"
+required = true
+
+[variables.STANDARD_SITE_FEATURED]
+description = "An optional site.standard.publication at-uri, returned as 'featured' by listPublications."
+required = false
+
+[clients]
+scopes = ["include:site.standard.authFull"]
+
+[backfill."site.standard.publication"]
+note = "Indexes every standard.site publication on the network, not only new ones."
+
+[backfill."site.standard.document"]
+note = "Indexes every standard.site document on the network, not only new ones. This is a large collection; on HappyProto it is billed per record."
+
+[backfill."site.standard.graph.subscription"]
+note = "Indexes every subscription on the network, not only new ones."
+
+[backfill."site.standard.graph.recommend"]
+note = "Indexes every recommendation on the network, not only new ones."

@@ -1,0 +1,21 @@
+[network_lexicons]
+include = [
+  "site.standard.publication",
+  "site.standard.document",
+  "site.standard.graph.subscription",
+  "site.standard.graph.recommend",
+  "site.standard.theme.basic",
+  "site.standard.theme.color",
+]
+
+[lexicons."site.standard.publication"]
+backfill = false
+
+[lexicons."site.standard.document"]
+backfill = false
+
+[lexicons."site.standard.graph.subscription"]
+backfill = false
+
+[lexicons."site.standard.graph.recommend"]
+backfill = false

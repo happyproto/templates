@@ -1,0 +1,6 @@
+[project]
+description = "Index lexicon.community bookmarks and give your app XRPCs to list, create, update, and delete them."
+kind = "social"
+keywords = ["bookmarks", "lexicon-community", "atproto"]
+authors = [{ name = "Trezy", email = "tre@trezy.com" }]
+security = [{ url = "https://github.com/happyproto/templates/security/advisories/new" }]
