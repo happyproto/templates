@@ -8,7 +8,8 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
 mkdir -p "$work/bin" "$work/tools/plugins/db" "$work/tools/plugins/record"
-echo "3.0.0-beta.60" > "$work/tools/happyview-version"
+# fetch-tools.sh writes the release tag, with its v.
+echo "v3.0.0-beta.60" > "$work/tools/happyview-version"
 for t in alpha beta; do
   mkdir -p "$work/repo/$t"
   printf '[template]\nid = "%s"\nversion = "1.2.0"\n' "$t" > "$work/repo/$t/template.toml"
